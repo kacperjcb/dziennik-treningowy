@@ -1,29 +1,34 @@
-# RepLog — Dziennik treningowy (GitHub Pages)
+# Glowacs Training App 2.0
 
-## Publikacja
-1. Rozpakuj ZIP.
-2. Wejdź do swojego repozytorium `dziennik-treningowy` na GitHubie.
-3. Kliknij **Add file → Upload files**.
-4. Wgraj zawartość tego folderu (index.html, sw.js, manifest.webmanifest, icon.svg, config.js).
-5. Kliknij **Commit changes**.
-6. Otwórz **Settings → Pages**.
-7. W sekcji **Build and deployment** wybierz **Deploy from a branch**, branch `main`, folder `/ (root)`, kliknij **Save**.
-8. Po publikacji strona będzie pod adresem `https://TWÓJ-LOGIN.github.io/dziennik-treningowy/`.
+Aplikacja statyczna w języku polskim, bez serwera i bez zewnętrznych bibliotek.
 
-## Instalacja na Androidzie
-Otwórz adres w Chrome → menu ⋮ → **Dodaj do ekranu głównego** lub **Zainstaluj aplikację**.
+## Aktualizacja na GitHub Pages
 
-## Co działa
-- Tworzenie planów i dowolnych ćwiczeń.
-- Rejestrowanie serii, ciężaru i powtórzeń.
-- Podpowiedź ostatnich wyników dla danego ćwiczenia.
-- Historia, tonaż i rekordy ciężaru.
-- Timer przerw.
-- Kopia zapasowa JSON i przywracanie.
-- PWA/offline po pierwszym załadowaniu.
+1. W dotychczasowej aplikacji naciśnij Eksport JSON i zachowaj kopię.
+2. Rozpakuj ZIP. Wgraj wszystkie pliki z paczki do katalogu publikowanego przez GitHub Pages (w przypadku ustawienia /root, bezpośrednio do głównego katalogu repozytorium).
+3. Zastąp poprzedni index.html i dodaj manifest.webmanifest, sw.js oraz oba pliki ikon. README.md jest opcjonalny.
+4. Zatwierdź zmiany w repozytorium. Po wdrożeniu otwórz dotychczasowy adres strony i odśwież.
+5. Przy tej samej przeglądarce i dokładnie tym samym originie (protokół, host i port) plany i historia powinny być nadal dostępne. W razie potrzeby możesz użyć importu JSON w zakładce Eksport. Import zastępuje dane.
 
-## Przechowywanie danych — ważne
-Obecna wersja zapisuje dane lokalnie w przeglądarce (`localStorage`). Nie ma jeszcze logowania ani synchronizacji między urządzeniami. GitHub Pages jest hostingiem plików strony, a nie bazą danych. Rób regularnie kopie przez Ustawienia → Eksportuj kopię JSON.
+Jeżeli dopiero zakładasz repozytorium, ustaw GitHub Pages na publikowanie z odpowiedniej gałęzi i katalogu (np. main / root).
 
-## Synchronizacja w chmurze
-Można ją dodać w kolejnym kroku przez Supabase (Auth + Postgres + Row Level Security). Nie należy umieszczać klucza `service_role` w kodzie strony. W `config.js` przewidziano jedynie miejsce na publiczny anon/publishable key; sama integracja wymaga skonfigurowania logowania, tabel i polityk RLS.
+## Funkcje
+
+- Własne ćwiczenia, plany treningowe, treningi bez planu.
+- Edytowalne serie, powtórzenia, czas izometrii, obciążenie, przerwy, grupy superserii, RIR, RPE, tempo, wariant i notatki.
+- Bieżące wyniki zapisywane lokalnie, także po odświeżeniu.
+- Timer przerwy uruchamiany po wykonanej serii lub ręcznie. Przy superserii odpoczynek automatyczny uruchamia się po oznaczeniu wszystkich serii o tym samym numerze i grupie jako wykonanych.
+- Kalendarz treningów zapisanych i zaplanowanych, edytowalna historia, poprzednie wyniki, rekordy oraz statystyki.
+- Eksport XLSX (arkusze Serie i Podsumowanie), CSV i kopiowanie tabeli do Google Sheets. W Eksport wybierz zakres dat, źródło, plan i ćwiczenie. Szablony nie mają dat, a planowane treningi są eksportowane według bieżącej zawartości planu.
+- Eksport i import JSON. Kopie obejmują plany, bibliotekę, kalendarz, historię oraz bieżącą sesję.
+- Zakładka Kontakt z linkiem do telefonu i e-maila.
+
+Eksport Google Sheets nie synchronizuje danych z kontem Google. Po skopiowaniu tabeli otwórz arkusz i wklej dane do A1 lub zaimportuj CSV.
+
+## Na telefonie
+
+Na stronie GitHub Pages przez HTTPS otwórz menu przeglądarki i wybierz dodanie do ekranu głównego lub instalację aplikacji (zależnie od przeglądarki). Po pierwszym pomyślnym załadowaniu wszystkich plików aplikacja może działać offline za pomocą service workera. Sam index.html działa także bez pozostałych zasobów, lecz nie zapewnia pełnej instalacji PWA ani trybu offline.
+
+Dane zapisują się w localStorage na danym urządzeniu, dla danego originu. Czyszczenie danych witryny może je usunąć. Regularnie pobieraj kopię JSON. Nie ma automatycznej synchronizacji między urządzeniami. Dane treningowe nie są automatycznie wysyłane do Google ani do serwera.
+
+Zakładka Kontakt zawiera udostępnione przez właściciela dane kontaktowe. Po publicznym wdrożeniu będzie widoczna dla każdego odwiedzającego.

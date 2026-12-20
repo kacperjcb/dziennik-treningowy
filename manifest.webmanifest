@@ -1,18 +1,16 @@
 {
-  "name": "RepLog — Dziennik treningowy",
-  "short_name": "RepLog",
+  "name": "Glowacs Training App",
+  "short_name": "Glowacs",
+  "description": "Dziennik treningowy i plany kalisteniczne",
+  "lang": "pl",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101114",
-  "theme_color": "#101114",
-  "description": "Dziennik treningowy i historia progresu",
+  "background_color": "#101310",
+  "theme_color": "#111511",
   "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ]
 }
